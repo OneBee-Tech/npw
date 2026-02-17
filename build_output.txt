@@ -1,0 +1,19 @@
+▲ Next.js 16.1.6 (Turbopack)
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 2.7s
+  Running TypeScript ...
+Failed to compile.
+
+./src/app/admin/page.tsx:56:91
+Type error: Type '{ value: string; label: string; trend: string; trendPositive: true; color: string; }' is not assignable to type 'IntrinsicAttributes & StatCardProps'.
+  Property 'trendPositive' does not exist on type 'IntrinsicAttributes & StatCardProps'.
+
+[0m [90m 54 |[39m             {[90m/* Stats */[39m}
+ [90m 55 |[39m             [33m<[39m[33mdiv[39m className[33m=[39m[32m"grid grid-cols-4 gap-4 mb-8"[39m[33m>[39m
+[31m[1m>[22m[39m[90m 56 |[39m                 [33m<[39m[33mStatCard[39m value[33m=[39m[32m"$124,500"[39m label[33m=[39m[32m"Total Funds Raised (MTD)"[39m trend[33m=[39m[32m"↗ 12%"[39m trendPositive color[33m=[39m[32m"blue"[39m [33m/[39m[33m>[39m
+ [90m    |[39m                                                                                           [31m[1m^[22m[39m
+ [90m 57 |[39m                 [33m<[39m[33mStatCard[39m value[33m=[39m[32m"842"[39m label[33m=[39m[32m"Active Monthly Sponsors"[39m trend[33m=[39m[32m"↑ 45"[39m trendPositive color[33m=[39m[32m"green"[39m [33m/[39m[33m>[39m
+ [90m 58 |[39m                 [33m<[39m[33mStatCard[39m value[33m=[39m[32m"94%"[39m label[33m=[39m[32m"Retention Rate"[39m trend[33m=[39m[32m"— 0%"[39m color[33m=[39m[32m"blue"[39m [33m/[39m[33m>[39m
+ [90m 59 |[39m                 [33m<[39m[33mdiv[39m className[33m=[39m[32m"card p-6 hover-lift"[39m[33m>[39m[0m
+Next.js build worker exited with code: 1 and signal: null
