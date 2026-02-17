@@ -1,3 +1,4 @@
+import { cn } from "@/utils/cn";
 /**
  * SectionHeader — Consistent section heading used across all pages.
  * Features optional colored tag and animated underline accent.
@@ -14,11 +15,12 @@ interface SectionHeaderProps {
     subtitle?: string;
     center?: boolean;
     light?: boolean;
+    className?: string;
 }
 
-export default function SectionHeader({ tag, title, subtitle, center = true, light = false }: SectionHeaderProps) {
+export const SectionHeader = ({ tag, title, subtitle, center = true, light = false, className }: SectionHeaderProps) => {
     return (
-        <div className={`mb-12 ${center ? "text-center max-w-2xl mx-auto" : ""}`}>
+        <div className={cn(`mb-12 ${center ? "text-center max-w-2xl mx-auto" : ""}`, className)}>
             {tag && (
                 <span className="tag tag-blue mb-4">{tag}</span>
             )}
@@ -41,4 +43,6 @@ export default function SectionHeader({ tag, title, subtitle, center = true, lig
             )}
         </div>
     );
-}
+};
+
+export default SectionHeader;

@@ -66,6 +66,8 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
+  width: 100%;
 }
 
 body {
@@ -76,6 +78,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
   line-height: 1.6;
   overflow-x: hidden;
+  width: 100%;
 }
 
 /* ── Typography Hierarchy ────────────────────── */
@@ -597,6 +600,10 @@ h3 {
 
 .delay-500 {
   animation-delay: 0.5s;
+}
+
+.animate-fill-both {
+  animation-fill-mode: both;
 }
 
 /* ── Sparkle Stars (Thank You page) ─────── */

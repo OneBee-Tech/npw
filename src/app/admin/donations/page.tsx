@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import AdminLayout from "@/components/layout/AdminLayout";
+import { SearchIcon, BanknoteIcon, XMarkIcon, CreditCardIcon } from "@/components/ui/icons";
 
 /**
  * Admin Donations Management — Transaction table with detail panel.
@@ -38,7 +39,7 @@ export default function AdminDonationsPage() {
                 </div>
                 <div className="card p-6">
                     <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary text-lg">$</div>
+                        <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary text-lg font-bold">$</div>
                         <div>
                             <p className="text-xs text-gray-400 uppercase font-semibold">Avg. Gift Size</p>
                             <p className="text-3xl font-bold">$125.00</p>
@@ -54,7 +55,9 @@ export default function AdminDonationsPage() {
                     {/* Search */}
                     <div className="flex gap-3 mb-4">
                         <div className="flex-1 relative">
-                            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"><svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" /></svg></span>
+                            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
+                                <SearchIcon className="w-4 h-4" />
+                            </span>
                             <input
                                 type="text"
                                 placeholder="Search by name, email, or ID..."
@@ -98,7 +101,7 @@ export default function AdminDonationsPage() {
                                                 <div>
                                                     <p className="text-sm font-medium flex items-center gap-1">
                                                         {tx.name}
-                                                        {tx.amount === "$1,000.00" && <svg className="w-3.5 h-3.5 text-blue-500" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M15 9h3.75M15 12h3.75M15 15h3.75M4.5 19.5h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Zm6-10.125a1.875 1.875 0 1 1-3.75 0 1.875 1.875 0 0 1 3.75 0Zm1.294 6.336a6.721 6.721 0 0 1-3.17.789 6.721 6.721 0 0 1-3.168-.789 3.376 3.376 0 0 1 6.338 0Z" /></svg>}
+                                                        {tx.amount === "$1,000.00" && <BanknoteIcon className="w-3.5 h-3.5 text-blue-500" />}
                                                     </p>
                                                     <p className="text-xs text-gray-400">{tx.email}</p>
                                                 </div>
@@ -128,7 +131,7 @@ export default function AdminDonationsPage() {
                             <div className="flex items-center justify-between mb-4">
                                 <h3 className="font-bold text-lg">Transaction Details</h3>
                                 <button onClick={() => setSelectedTx(null)} className="text-gray-400 hover:text-gray-600">
-                                    <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" /></svg>
+                                    <XMarkIcon className="w-5 h-5" />
                                 </button>
                             </div>
 
@@ -180,7 +183,7 @@ export default function AdminDonationsPage() {
                             <div className="mb-6">
                                 <p className="text-xs font-bold text-gray-400 uppercase mb-3">Payment Method</p>
                                 <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-xl">
-                                    <svg className="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Z" /></svg>
+                                    <CreditCardIcon className="w-5 h-5 text-blue-500" />
                                     <div className="flex-1">
                                         <p className="text-sm font-medium">Visa ending in 4242</p>
                                         <p className="text-xs text-gray-400">Expires 12/25</p>

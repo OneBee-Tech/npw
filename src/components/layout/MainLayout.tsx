@@ -5,7 +5,7 @@ import Footer from "./Footer";
  * MainLayout — Wraps all public-facing pages with Navbar + Footer.
  * Usage: wrap page content in <MainLayout>...</MainLayout>
  */
-export default function MainLayout({ children }: { children: React.ReactNode }) {
+export const MainLayout = ({ children }: { children: React.ReactNode }) => {
     return (
         <>
             <Navbar />
@@ -14,3 +14,4 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
         </>
     );
 }
+export default MainLayout;

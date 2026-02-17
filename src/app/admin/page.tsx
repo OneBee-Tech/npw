@@ -1,5 +1,9 @@
 import AdminLayout from "@/components/layout/AdminLayout";
 import StatCard from "@/components/ui/StatCard";
+import {
+    BellIcon, InformationCircleIcon, ExclamationTriangleIcon,
+    AcademicCapIcon, EllipsisVerticalIcon, SignalIcon,
+} from "@/components/ui/icons";
 
 /**
  * Admin Dashboard Overview — Campaign analytics, live donations, active projects.
@@ -36,7 +40,7 @@ export default function AdminDashboardPage() {
                 <div className="flex items-center gap-3">
                     <span className="badge badge-green text-sm">● Processor Status: Healthy</span>
                     <button className="w-10 h-10 rounded-xl bg-gray-100 flex items-center justify-center hover:bg-gray-200 transition-colors text-gray-500">
-                        <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0" /></svg>
+                        <BellIcon className="w-5 h-5" />
                     </button>
                 </div>
             </div>
@@ -45,7 +49,7 @@ export default function AdminDashboardPage() {
             <div className="bg-blue-50 border border-blue-100 rounded-xl p-4 mb-6 flex items-center justify-between">
                 <div className="flex items-center gap-3">
                     <span className="w-6 h-6 rounded-full bg-primary flex items-center justify-center text-white">
-                        <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z" /></svg>
+                        <InformationCircleIcon className="w-3.5 h-3.5" strokeWidth={2} />
                     </span>
                     <div>
                         <p className="text-sm font-semibold text-gray-900">New Impact Story Pending Approval</p>
@@ -64,7 +68,7 @@ export default function AdminDashboardPage() {
                     <div className="flex items-center justify-between mb-3">
                         <p className="text-sm text-gray-500">Pending Project Funding</p>
                         <span className="text-amber-500">
-                            <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z" /></svg>
+                            <ExclamationTriangleIcon className="w-4 h-4" />
                         </span>
                     </div>
                     <p className="stat-number">$12,000</p>
@@ -125,7 +129,7 @@ export default function AdminDashboardPage() {
                                         <td>
                                             <div className="flex items-center gap-3">
                                                 <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-emerald-100 to-emerald-200 flex items-center justify-center text-emerald-600">
-                                                    <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M4.26 10.147a60.438 60.438 0 0 0-.491 6.347A48.62 48.62 0 0 1 12 20.904a48.62 48.62 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347m-15.482 0a50.636 50.636 0 0 0-2.658-.813A59.906 59.906 0 0 1 12 3.493a59.903 59.903 0 0 1 10.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0 1 12 13.489a50.702 50.702 0 0 1 7.74-3.342M6.75 15a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm0 0v-3.675A55.378 55.378 0 0 1 12 8.443m-7.007 11.55A5.981 5.981 0 0 0 6.75 15.75v-1.5" /></svg>
+                                                    <AcademicCapIcon className="w-5 h-5" />
                                                 </div>
                                                 <div>
                                                     <p className="font-medium text-sm">{project.name}</p>
@@ -144,7 +148,7 @@ export default function AdminDashboardPage() {
                                         </td>
                                         <td>
                                             <button className="text-gray-400 hover:text-gray-600">
-                                                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z" /></svg>
+                                                <EllipsisVerticalIcon className="w-5 h-5" />
                                             </button>
                                         </td>
                                     </tr>
@@ -159,7 +163,7 @@ export default function AdminDashboardPage() {
                     {/* Live Donations */}
                     <div className="card p-6">
                         <h3 className="font-semibold mb-4 flex items-center gap-2">
-                            <svg className="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M9.348 14.652a3.75 3.75 0 0 1 0-5.304m5.304 0a3.75 3.75 0 0 1 0 5.304m-7.425 2.121a6.75 6.75 0 0 1 0-9.546m9.546 0a6.75 6.75 0 0 1 0 9.546M5.106 18.894c-3.808-3.807-3.808-9.98 0-13.788m13.788 0c3.808 3.807 3.808 9.98 0 13.788M12 12h.008v.008H12V12Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" /></svg> Live Donations
+                            <SignalIcon className="w-4 h-4 text-amber-500" /> Live Donations
                         </h3>
                         <div className="space-y-4">
                             {liveDonations.map((donation, i) => (

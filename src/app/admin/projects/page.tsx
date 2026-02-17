@@ -2,6 +2,11 @@
 
 import { useState } from "react";
 import AdminLayout from "@/components/layout/AdminLayout";
+import {
+    CloudArrowUpIcon, PencilSquareIcon, MapPinIcon, Bars3Icon,
+    LinkIcon, PhotoIcon, CloudUploadIcon, CameraIcon, ChartUpIcon,
+    CircleCheckIcon, InformationCircleIcon,
+} from "@/components/ui/icons";
 
 /**
  * Project Management Editor — CMS for creating/editing campaigns.
@@ -61,7 +66,9 @@ export default function AdminProjectsPage() {
                 </div>
                 <div className="flex gap-3">
                     <button onClick={handleSaveDraft} className="btn btn-outline text-sm">Save Draft</button>
-                    <button onClick={handlePublish} className="btn btn-primary text-sm inline-flex items-center gap-1.5"><svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" /></svg> Save & Publish</button>
+                    <button onClick={handlePublish} className="btn btn-primary text-sm inline-flex items-center gap-1.5">
+                        <CloudArrowUpIcon className="w-4 h-4" /> Save & Publish
+                    </button>
                 </div>
             </div>
 
@@ -70,7 +77,9 @@ export default function AdminProjectsPage() {
                 <div className="space-y-6">
                     {/* Project Details */}
                     <div className="card p-6">
-                        <h3 className="font-semibold text-lg mb-6 flex items-center gap-2"><svg className="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" /></svg> Project Details</h3>
+                        <h3 className="font-semibold text-lg mb-6 flex items-center gap-2">
+                            <PencilSquareIcon className="w-5 h-5 text-gray-400" /> Project Details
+                        </h3>
 
                         <div className="space-y-5">
                             <div>
@@ -85,7 +94,9 @@ export default function AdminProjectsPage() {
                             <div>
                                 <label className="text-sm font-medium text-gray-700 mb-1.5 block">Location</label>
                                 <div className="relative">
-                                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"><svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" /><path strokeLinecap="round" strokeLinejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" /></svg></span>
+                                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
+                                        <MapPinIcon className="w-4 h-4" />
+                                    </span>
                                     <input
                                         type="text"
                                         value={location}
@@ -100,8 +111,12 @@ export default function AdminProjectsPage() {
                                 <div className="flex gap-2 mb-2 border border-gray-200 border-b-0 rounded-t-xl px-3 py-2 bg-gray-50">
                                     <button className="font-bold text-sm px-2 py-1 rounded hover:bg-gray-200">B</button>
                                     <button className="italic text-sm px-2 py-1 rounded hover:bg-gray-200">I</button>
-                                    <button className="text-sm px-2 py-1 rounded hover:bg-gray-200"><svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg></button>
-                                    <button className="text-sm px-2 py-1 rounded hover:bg-gray-200"><svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244" /></svg></button>
+                                    <button className="text-sm px-2 py-1 rounded hover:bg-gray-200">
+                                        <Bars3Icon className="w-4 h-4" />
+                                    </button>
+                                    <button className="text-sm px-2 py-1 rounded hover:bg-gray-200">
+                                        <LinkIcon className="w-4 h-4" />
+                                    </button>
                                 </div>
                                 <textarea
                                     value={description}
@@ -116,11 +131,13 @@ export default function AdminProjectsPage() {
 
                     {/* Media Assets */}
                     <div className="card p-6">
-                        <h3 className="font-semibold text-lg mb-4 flex items-center gap-2"><svg className="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h-.008V8.25Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" /></svg> Media Assets</h3>
+                        <h3 className="font-semibold text-lg mb-4 flex items-center gap-2">
+                            <PhotoIcon className="w-5 h-5 text-gray-400" /> Media Assets
+                        </h3>
 
                         {/* Upload Zone */}
-                        <div className="border-2 border-dashed border-blue-200 rounded-xl p-10 text-center bg-blue-50/30 mb-4 cursor-pointer hover:bg-blue-50 transition-colors">
-                            <svg className="w-8 h-8 text-primary mx-auto mb-2" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M12 16.5V9.75m0 0 3 3m-3-3-3 3M6.75 19.5a4.5 4.5 0 0 1-1.41-8.775 5.25 5.25 0 0 1 10.233-2.33 3 3 0 0 1 3.758 3.848A3.752 3.752 0 0 1 18 19.5H6.75Z" /></svg>
+                        <div className="border-2 border-dashed border-blue-200 rounded-xl p-10 text-center bg-blue-50/30 mb-4 cursor-pointer hover:bg-blue-50 transition-colors text-primary flex flex-col items-center">
+                            <CloudUploadIcon className="w-8 h-8 mb-2" />
                             <p className="text-sm font-medium text-gray-700">Click to upload or drag and drop</p>
                             <p className="text-xs text-gray-400">SVG, PNG, JPG or MP4 (max. 10MB)</p>
                         </div>
@@ -129,7 +146,7 @@ export default function AdminProjectsPage() {
                         <div className="flex gap-3">
                             {[1, 2].map((i) => (
                                 <div key={i} className="w-24 h-24 rounded-xl bg-gradient-to-br from-amber-100 to-amber-200 flex items-center justify-center overflow-hidden text-amber-400">
-                                    <svg className="w-8 h-8" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M6.827 6.175A2.31 2.31 0 0 1 5.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 0 0-1.134-.175 2.31 2.31 0 0 1-1.64-1.055l-.822-1.316a2.192 2.192 0 0 0-1.736-1.039 48.774 48.774 0 0 0-5.232 0 2.192 2.192 0 0 0-1.736 1.039l-.821 1.316Z" /><path strokeLinecap="round" strokeLinejoin="round" d="M16.5 12.75a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0ZM18.75 10.5h.008v.008h-.008V10.5Z" /></svg>
+                                    <CameraIcon className="w-8 h-8" />
                                 </div>
                             ))}
                             <div className="w-24 h-24 rounded-xl border-2 border-dashed border-gray-200 flex items-center justify-center text-gray-400 text-2xl cursor-pointer hover:bg-gray-50">
@@ -140,7 +157,9 @@ export default function AdminProjectsPage() {
 
                     {/* Impact Tracking */}
                     <div className="card p-6">
-                        <h3 className="font-semibold text-lg mb-6 flex items-center gap-2"><svg className="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M2.25 18 9 11.25l4.306 4.306a11.95 11.95 0 0 1 5.814-5.518l2.74-1.22m0 0-5.94-2.281m5.94 2.28-2.28 5.941" /></svg> Impact Tracking</h3>
+                        <h3 className="font-semibold text-lg mb-6 flex items-center gap-2">
+                            <ChartUpIcon className="w-5 h-5 text-gray-400" /> Impact Tracking
+                        </h3>
 
                         <div className="grid grid-cols-3 gap-4 mb-6">
                             <div>
@@ -200,7 +219,7 @@ export default function AdminProjectsPage() {
                     {/* Auto-save */}
                     {autoSaved && (
                         <div className="bg-emerald-50 border border-emerald-100 rounded-xl p-3 flex items-center gap-2">
-                            <svg className="w-5 h-5 text-emerald-500" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
+                            <CircleCheckIcon className="w-5 h-5 text-emerald-500" strokeWidth={2} />
                             <div>
                                 <p className="text-sm font-semibold text-emerald-700">Auto-saved</p>
                                 <p className="text-xs text-emerald-600">Your changes were saved locally at 10:42 AM.</p>
@@ -266,15 +285,17 @@ export default function AdminProjectsPage() {
                     {/* Field Coordinator */}
                     <div className="card p-5">
                         <p className="text-xs font-bold text-gray-400 uppercase mb-3">Field Coordinator</p>
-                        <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-xl">
+                        <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-xl relative">
                             <div className="avatar bg-amber-300 text-white">SN</div>
                             <div className="flex-1">
                                 <p className="text-sm font-medium">Sarah Nguyen (Local Lead)</p>
                             </div>
-                            <span className="text-gray-400">↓</span>
+                            <span className="text-gray-400">
+                                <InformationCircleIcon className="w-4 h-4" />
+                            </span>
                         </div>
                         <div className="mt-2 flex items-center gap-1.5 text-xs text-blue-500">
-                            <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z" /></svg>
+                            <InformationCircleIcon className="w-3.5 h-3.5" strokeWidth={2} />
                             <span>Sarah has 2 other active projects in this region.</span>
                         </div>
                     </div>

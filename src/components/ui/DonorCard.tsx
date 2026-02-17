@@ -1,231 +1,237 @@
-/**
- * DonorCard — Gratitude Wall donor cards.
- * Variants: default | photo | anonymous | anonymousFriend | corporate | cta
- * Props unchanged — backend safe.
- */
+"use client";
+
+import Image from 'next/image';
+import { cn } from '@/utils/cn';
 
 interface DonorCardProps {
-    name: string;
+    variant?: 'standard' | 'anonymous' | 'image-bg' | 'corporate' | 'cta' | 'minimal' | 'recent';
+    name?: string;
     location?: string;
     quote?: string;
-    avatar?: string;
+    avatarUrl?: string;
+    imageUrl?: string;
+    impactLabel?: string;
     badge?: string;
     amount?: string;
     timeAgo?: string;
-    variant?: "default" | "photo" | "anonymous" | "corporate" | "cta";
-    anonymousFriend?: boolean;   // teal row style instead of centered orange
-    roseCard?: boolean;          // rose centered style for "Every child deserves a chance"
-    corporate?: boolean;
-    badgeColor?: "green" | "yellow" | "blue" | "pink";
+    donatedLabel?: string;
+    className?: string;
 }
 
-const avatarBgs = [
-    "bg-blue-100 text-blue-600",
-    "bg-indigo-100 text-indigo-600",
-    "bg-rose-100 text-rose-600",
-    "bg-teal-100 text-teal-600",
-    "bg-orange-100 text-orange-600",
-    "bg-violet-100 text-violet-600",
-];
-function avatarClass(name: string) {
-    return avatarBgs[name.charCodeAt(0) % avatarBgs.length];
-}
-function initials(name: string) {
-    return name.split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
-}
+const InitialAvatar = ({ name, size = 'sm' }: { name?: string; size?: 'sm' | 'md' }) => (
+    <div className={cn(
+        'avatar rounded-full flex items-center justify-center font-bold uppercase shrink-0',
+        size === 'md' ? 'avatar-lg' : ''
+    )}>
+        {name?.charAt(0) ?? '?'}
+    </div>
+);
 
-export default function DonorCard({
-    name, location, quote, avatar, badge, amount,
-    timeAgo, variant = "default", corporate = false,
-    anonymousFriend = false, roseCard = false,
-}: DonorCardProps) {
+export const DonorCard = ({
+    variant = 'standard',
+    name,
+    location,
+    quote,
+    avatarUrl,
+    imageUrl,
+    impactLabel,
+    badge,
+    amount,
+    timeAgo,
+    donatedLabel,
+    className,
+}: DonorCardProps) => {
 
-    /* ── CTA — dashed orange invite ──────────────────────────────────── */
-    if (variant === "cta") {
+    /* ── Standard: avatar + name + location + quote + label ── */
+    if (variant === 'standard') {
         return (
-            <div className="border-2 border-dashed border-orange-300/60 rounded-xl p-8 flex flex-col items-center justify-center text-center bg-orange-500/5 hover:bg-orange-500/10 transition-colors cursor-pointer group min-h-[250px]">
-                <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-sm text-slate-300 group-hover:text-orange-500 transition-colors mb-4">
-                    <svg className="w-8 h-8" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
-                    </svg>
+            <div className={cn('card hover-lift p-6 flex flex-col gap-3', className)}>
+                <div className="flex items-center gap-3">
+                    {avatarUrl ? (
+                        <div className="w-10 h-10 rounded-full overflow-hidden shrink-0">
+                            <Image src={avatarUrl} alt={name ?? ''} width={40} height={40} className="object-cover w-full h-full" unoptimized />
+                        </div>
+                    ) : (
+                        <InitialAvatar name={name} />
+                    )}
+                    <div>
+                        <p className="font-semibold text-gray-900 text-sm leading-tight">{name}</p>
+                        {location && (
+                            <p className="text-xs text-amber-600 flex items-center gap-1 mt-0.5">
+                                <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
+                                </svg>
+                                {location}
+                            </p>
+                        )}
+                    </div>
                 </div>
-                <h3 className="font-bold text-slate-900 text-lg mb-2">{name}</h3>
                 {quote && (
-                    <p className="text-slate-600 text-sm mb-6 max-w-[200px]">{quote}</p>
+                    <p className="text-gray-600 text-sm italic leading-relaxed">&ldquo;{quote}&rdquo;</p>
                 )}
-                <button className="bg-orange-500 hover:bg-orange-600 text-white text-sm px-6 py-2.5 rounded-full font-bold shadow-lg shadow-orange-500/20 group-hover:shadow-orange-500/40 group-hover:scale-105 transition-all">
-                    Join the Community
-                </button>
+                {(donatedLabel || impactLabel) && (
+                    <div className="flex items-center gap-2 pt-1 flex-wrap">
+                        {donatedLabel && (
+                            <span className="text-[10px] text-gray-400 uppercase tracking-widest font-medium">{donatedLabel}</span>
+                        )}
+                        {impactLabel && (
+                            <span className="badge badge-yellow">{impactLabel}</span>
+                        )}
+                    </div>
+                )}
             </div>
         );
     }
 
-    /* ── Anonymous Friend — teal row with volunteer heart icon ───────── */
-    if (variant === "anonymous" && anonymousFriend) {
+    /* ── Anonymous / heart card ── */
+    if (variant === 'anonymous') {
         return (
-            <div className="bg-teal-50 rounded-xl p-6 border border-teal-100 flex items-start gap-4">
-                <div className="bg-white p-2 rounded-lg text-teal-500 shadow-sm shrink-0">
-                    <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+            <div className={cn('card hover-lift p-6 flex flex-col items-center text-center gap-3', className)}>
+                <div className="w-12 h-12 rounded-full bg-amber-50 flex items-center justify-center">
+                    <svg className="w-6 h-6 text-amber-500" fill="currentColor" viewBox="0 0 20 20">
+                        <path fillRule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clipRule="evenodd" />
                     </svg>
                 </div>
                 <div>
-                    <h3 className="font-bold text-slate-800">{name}</h3>
-                    {quote && (
-                        <p className="text-sm text-slate-600 mt-1">&ldquo;{quote}&rdquo;</p>
-                    )}
+                    <p className="font-semibold text-gray-900">{name ?? 'A Kind Supporter'}</p>
+                    {quote && <p className="text-gray-500 text-sm leading-relaxed mt-1">{quote}</p>}
                 </div>
-            </div>
-        );
-    }
-
-    /* ── Anonymous — orange-tinted centered heart card ───────────────── */
-    if (variant === "anonymous") {
-        return (
-            <div className="bg-orange-50 rounded-xl p-6 border border-orange-100 relative overflow-hidden">
-                <div className="absolute -top-4 -right-4 text-orange-100 pointer-events-none select-none leading-none">
-                    <svg className="w-32 h-32" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg>
-                </div>
-                <div className="relative z-10 flex flex-col items-center text-center">
-                    <div className="w-14 h-14 bg-white rounded-full flex items-center justify-center shadow-sm mb-3 text-orange-500">
-                        <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-                        </svg>
-                    </div>
-                    <h3 className="font-bold text-slate-800 text-lg">{name}</h3>
-                    {quote && <p className="text-slate-500 text-sm mt-1">{quote}</p>}
-                    <div className="mt-4 inline-block bg-white/60 px-3 py-1 rounded-lg text-xs font-medium text-slate-500">
-                        Sent a gift of hope
-                    </div>
-                </div>
-            </div>
-        );
-    }
-
-    /* ── Rose card — centered, child icon, italic quote ─────────────── */
-    if (roseCard) {
-        return (
-            <div className="bg-rose-50 rounded-xl p-5 border border-rose-100 text-center">
-                <div className="flex justify-center mb-2">
-                    <svg className="w-10 h-10 text-rose-300" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
-                    </svg>
-                </div>
-                <h3 className="font-bold text-slate-800">{name}</h3>
-                <div className="w-8 h-1 bg-rose-200 mx-auto my-3 rounded-full" />
-                {quote && (
-                    <p className="text-xs text-slate-500 italic">&ldquo;{quote}&rdquo;</p>
+                {impactLabel && (
+                    <p className="text-xs text-primary font-medium">{impactLabel}</p>
                 )}
             </div>
         );
     }
 
-    /* ── Photo — cover image + name overlay + content below ─────────── */
-    if (variant === "photo") {
+    /* ── Image background card (The Miller Family style) ── */
+    if (variant === 'image-bg') {
         return (
-            <div className="bg-white rounded-xl overflow-hidden shadow-sm border border-slate-100 hover:shadow-lg transition-all duration-300">
-                <div
-                    className="h-32 relative flex flex-col justify-end p-6"
-                    style={{
-                        backgroundImage: avatar ? `url('${avatar}')` : undefined,
-                        backgroundSize: "cover",
-                        backgroundPosition: "center",
-                    }}
-                >
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                    <h3 className="relative text-white font-bold text-xl z-10">{name}</h3>
-                </div>
-                <div className="p-6">
-                    {quote && (
-                        <p className="text-slate-600 text-sm leading-relaxed mb-4">
-                            &ldquo;{quote}&rdquo;
-                        </p>
-                    )}
-                    {badge && (
-                        <div className="flex items-center gap-2 mb-2">
-                            <svg className="w-4 h-4 text-yellow-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" /></svg>
-                            <span className="text-xs font-bold text-slate-700">{badge}</span>
-                        </div>
-                    )}
-                    {location && <p className="text-xs text-slate-400">{location}</p>}
-                </div>
-            </div>
-        );
-    }
-
-    /* ── Corporate — rounded image + eco badge + amount ─────────────── */
-    if (corporate || variant === "corporate") {
-        return (
-            <div className="bg-white rounded-xl p-4 shadow-sm border border-slate-100">
-                <div className="rounded-lg overflow-hidden h-40 mb-4 relative bg-gray-200">
-                    {avatar && (
-                        <img src={avatar} alt={name} className="w-full h-full object-cover" />
-                    )}
-                    {badge && (
-                        <div className="absolute bottom-2 left-2 bg-white/90 backdrop-blur-sm px-2 py-1 rounded text-xs font-bold flex items-center gap-1 text-slate-700">
-                            <svg className="w-4 h-4 text-orange-500" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M15.362 5.214A8.252 8.252 0 0 1 12 21 8.25 8.25 0 0 1 6.038 7.047 8.287 8.287 0 0 0 9 9.601a8.983 8.983 0 0 1 3.361-6.867 8.21 8.21 0 0 0 3 2.48Z" /><path strokeLinecap="round" strokeLinejoin="round" d="M12 18a3.75 3.75 0 0 0 .495-7.468 5.99 5.99 0 0 0-1.925 3.547 5.975 5.975 0 0 1-2.133-1.001A3.75 3.75 0 0 0 12 18Z" /></svg> {badge}
-                        </div>
-                    )}
-                </div>
-                <div className="flex justify-between items-end">
+            <div className={cn('img-cinematic relative min-h-[220px]', className)}>
+                {imageUrl ? (
+                    <Image src={imageUrl} alt={name ?? ''} fill className="object-cover" unoptimized />
+                ) : (
+                    <div className="absolute inset-0 bg-gradient-to-br from-blue-700 to-blue-900" />
+                )}
+                <div className="overlay-cinematic absolute inset-0" />
+                <div className="absolute inset-0 p-5 flex flex-col justify-between">
+                    <p className="font-bold text-xl text-white leading-tight drop-shadow">{name}</p>
                     <div>
-                        <h3 className="font-bold text-slate-900">{name}</h3>
-                        <p className="text-xs text-slate-500">Corporate Match</p>
+                        {quote && (
+                            <p className="text-white/90 text-sm leading-relaxed mb-3">{quote}</p>
+                        )}
+                        {impactLabel && (
+                            <div className="flex items-center gap-1.5 mb-1">
+                                <svg className="w-3.5 h-3.5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                </svg>
+                                <span className="text-white text-xs font-semibold">{impactLabel}</span>
+                            </div>
+                        )}
+                        {location && <p className="text-white/60 text-xs">{location}</p>}
                     </div>
-                    {amount && (
-                        <span className="text-orange-500 font-bold text-sm">{amount}</span>
-                    )}
                 </div>
             </div>
         );
     }
 
-    /* ── Default — photo/initials + quote + badge/timestamp ─────────── */
-    return (
-        <div className="bg-white rounded-xl p-6 shadow-sm border border-slate-100 hover:shadow-xl hover:shadow-orange-500/5 hover:border-orange-500/20 transition-all duration-300 hover:-translate-y-0.5 transform">
-
-            <div className="flex items-center gap-4 mb-4">
-                {avatar
-                    ? <img src={avatar} alt={name} className="w-12 h-12 rounded-full object-cover border-2 border-white shadow-sm flex-shrink-0" />
-                    : (
-                        <div className={`w-10 h-10 ${avatarClass(name)} rounded-full flex items-center justify-center font-bold text-sm flex-shrink-0`}>
-                            {initials(name)}
-                        </div>
-                    )
-                }
-                <div className="min-w-0 flex-1">
-                    <h3 className="font-bold text-slate-900 truncate">{name}</h3>
-                    {location && (
-                        <p className="text-xs text-orange-500 font-medium flex items-center gap-1 mt-0.5">
-                            <svg className="w-3 h-3 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
-                                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
-                            </svg>
-                            {location}
-                        </p>
-                    )}
-                </div>
-            </div>
-
-            {quote && (
-                <blockquote className="text-slate-600 italic mb-3 pl-3 border-l-2 border-orange-500/30 text-sm leading-relaxed">
-                    &ldquo;{quote}&rdquo;
-                </blockquote>
-            )}
-
-            {(timeAgo || badge) && (
-                <div className="flex items-center justify-between mt-4 pt-4 border-t border-slate-100">
-                    {timeAgo && (
-                        <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
-                            Donated {timeAgo}
-                        </span>
+    /* ── Corporate: photo header + name + amount ── */
+    if (variant === 'corporate') {
+        return (
+            <div className={cn('card overflow-hidden hover-lift', className)}>
+                <div className="relative h-40 bg-gray-100">
+                    {imageUrl ? (
+                        <Image src={imageUrl} alt={name ?? ''} fill className="object-cover" unoptimized />
+                    ) : (
+                        <div className="absolute inset-0 bg-gradient-to-br from-success/20 to-primary/20" />
                     )}
                     {badge && (
-                        <span className="bg-orange-500/10 text-orange-500 text-xs px-2 py-1 rounded-md font-bold ml-auto">
-                            {badge}
-                        </span>
+                        <div className="absolute bottom-3 left-3 glass rounded-full px-3 py-1 flex items-center gap-1.5">
+                            <span className="text-xs">🌱</span>
+                            <span className="text-xs font-semibold text-gray-700">{badge}</span>
+                        </div>
                     )}
                 </div>
-            )}
-        </div>
-    );
-}
+                <div className="p-4 flex items-center justify-between">
+                    <div>
+                        <p className="font-semibold text-gray-900 text-sm">{name}</p>
+                        {impactLabel && <p className="text-gray-400 text-xs mt-0.5">{impactLabel}</p>}
+                    </div>
+                    {amount && <p className="text-amber-600 font-bold text-sm">{amount}</p>}
+                </div>
+            </div>
+        );
+    }
+
+    /* ── CTA / Join card with dashed border ── */
+    if (variant === 'cta') {
+        return (
+            <div className={cn(
+                'rounded-[20px] border-2 border-dashed border-primary/30',
+                'p-8 flex flex-col items-center justify-center text-center gap-4',
+                'bg-primary-light/40',
+                className
+            )}>
+                <div className="w-12 h-12 rounded-full border-2 border-dashed border-primary/50 flex items-center justify-center">
+                    <svg className="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+                    </svg>
+                </div>
+                <div>
+                    <p className="font-bold text-gray-900 text-lg leading-tight mb-1">{name ?? 'Your Name Here'}</p>
+                    {quote && <p className="text-gray-500 text-sm leading-relaxed">{quote}</p>}
+                </div>
+                {impactLabel && (
+                    <button className="btn btn-primary">
+                        {impactLabel}
+                    </button>
+                )}
+            </div>
+        );
+    }
+
+    /* ── Minimal: just avatar + name + location ── */
+    if (variant === 'minimal') {
+        return (
+            <div className={cn('card hover-lift p-5 flex items-center gap-3', className)}>
+                {avatarUrl ? (
+                    <div className="w-10 h-10 rounded-full overflow-hidden shrink-0">
+                        <Image src={avatarUrl} alt={name ?? ''} width={40} height={40} className="object-cover w-full h-full" unoptimized />
+                    </div>
+                ) : (
+                    <InitialAvatar name={name} />
+                )}
+                <div>
+                    <p className="font-semibold text-gray-900 text-sm">{name}</p>
+                    {location && <p className="text-gray-400 text-xs mt-0.5">{location}</p>}
+                </div>
+            </div>
+        );
+    }
+
+    /* ── Recent: timestamp top-right, quote below ── */
+    if (variant === 'recent') {
+        return (
+            <div className={cn('card hover-lift p-5 flex flex-col gap-3', className)}>
+                <div className="flex items-start justify-between gap-2">
+                    {avatarUrl ? (
+                        <div className="w-10 h-10 rounded-full overflow-hidden shrink-0">
+                            <Image src={avatarUrl} alt={name ?? ''} width={40} height={40} className="object-cover w-full h-full" unoptimized />
+                        </div>
+                    ) : (
+                        <InitialAvatar name={name} />
+                    )}
+                    {timeAgo && <span className="text-gray-400 text-xs mt-1 shrink-0">{timeAgo}</span>}
+                </div>
+                <div>
+                    <p className="font-bold text-gray-900 text-sm">{name}</p>
+                    {location && (
+                        <p className="text-xs text-amber-600 font-medium mt-0.5">{location}</p>
+                    )}
+                </div>
+                {quote && <p className="text-gray-600 text-sm leading-relaxed">{quote}</p>}
+            </div>
+        );
+    }
+
+    return null;
+};
