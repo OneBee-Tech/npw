@@ -2,11 +2,13 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
     BookOpenIcon, AcademicCapIcon, GlobeIcon, CreditCardIcon,
     BanknoteIcon, BuildingLibraryIcon, CheckIcon, ShieldCheckIcon,
-    StarIcon, LockIcon, AcademicCapIcon as LogoIcon
+    StarIcon, LockIcon
 } from "@/components/ui/icons";
+import { stripeService } from "@/services/api";
 
 /**
  * Sponsorship Payment Page — Premium two-column checkout with donation tier selection,
@@ -14,9 +16,102 @@ import {
  * Route: /sponsor
  */
 export default function SponsorPage() {
+    const router = useRouter();
     const [selectedTier, setSelectedTier] = useState(1);
     const [frequency, setFrequency] = useState("monthly");
     const [paymentMethod, setPaymentMethod] = useState("card");
+
+    // Form fields
+    const [cardNumber, setCardNumber] = useState("");
+    const [expiry, setExpiry] = useState("");
+    const [cvc, setCvc] = useState("");
+    const [cardName, setCardName] = useState("");
+    const [email, setEmail] = useState("");
+
+    // UI state
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [errors, setErrors] = useState<Record<string, string>>({});
+
+    // Form validation
+    const validateForm = () => {
+        const newErrors: Record<string, string> = {};
+
+        // Email validation
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!email.trim()) {
+            newErrors.email = "Email is required";
+        } else if (!emailRegex.test(email)) {
+            newErrors.email = "Invalid email address";
+        }
+
+        // Card validation (only for Card payment method)
+        if (paymentMethod === "card") {
+            const cardRegex = /^[\d\s]{13,19}$/;
+            if (!cardNumber.trim()) {
+                newErrors.cardNumber = "Card number is required";
+            } else if (!cardRegex.test(cardNumber.replace(/\s/g, ""))) {
+                newErrors.cardNumber = "Invalid card number";
+            }
+
+            const expiryRegex = /^(0[1-9]|1[0-2])\s*\/\s*\d{2}$/;
+            if (!expiry.trim()) {
+                newErrors.expiry = "Expiry date is required";
+            } else if (!expiryRegex.test(expiry)) {
+                newErrors.expiry = "Invalid expiry (MM/YY)";
+            }
+
+            const cvcRegex = /^\d{3,4}$/;
+            if (!cvc.trim()) {
+                newErrors.cvc = "CVC is required";
+            } else if (!cvcRegex.test(cvc)) {
+                newErrors.cvc = "Invalid CVC";
+            }
+
+            if (!cardName.trim()) {
+                newErrors.cardName = "Name on card is required";
+            }
+        }
+
+        setErrors(newErrors);
+        return Object.keys(newErrors).length === 0;
+    };
+
+    // Form submission
+    const handleSubmit = async () => {
+        if (!validateForm()) {
+            return;
+        }
+
+        setIsSubmitting(true);
+        setErrors({});
+
+        try {
+            const amount = frequency === "annually"
+                ? Math.round(selected.amount * 10)
+                : selected.amount;
+
+            const { sessionId, url } = await stripeService.createCheckoutSession({
+                amount,
+                currency: "usd",
+                email,
+                frequency,
+                tier: selected.name,
+                paymentMethod,
+            });
+
+            console.log("Checkout session created:", sessionId);
+
+            // Redirect to Stripe checkout or thank you page
+            if (url) {
+                router.push(url);
+            }
+        } catch (error) {
+            console.error("Payment error:", error);
+            setErrors({ submit: "Payment failed. Please try again." });
+        } finally {
+            setIsSubmitting(false);
+        }
+    };
 
     const tiers = [
         {
@@ -77,7 +172,7 @@ export default function SponsorPage() {
                 <div className="container-main flex items-center justify-between h-[72px]">
                     <Link href="/" className="flex items-center gap-2.5 font-bold no-underline text-gray-900">
                         <span className="w-9 h-9 bg-gradient-to-br from-primary to-blue-700 rounded-xl flex items-center justify-center text-white shadow-md">
-                            <LogoIcon className="w-5 h-5" />
+                            <AcademicCapIcon className="w-5 h-5" />
                         </span>
                         <span className="text-[14px] leading-tight">
                             <span className="text-primary font-extrabold">One</span>
@@ -203,43 +298,58 @@ export default function SponsorPage() {
                                     <label className="text-sm font-medium text-gray-700 mb-1.5 block">Card Number</label>
                                     <input
                                         type="text"
+                                        value={cardNumber}
+                                        onChange={(e) => setCardNumber(e.target.value)}
                                         placeholder="4242 4242 4242 4242"
-                                        className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white text-sm focus:outline-none focus:border-primary focus:ring-3 focus:ring-primary/10"
+                                        className={`w-full px-4 py-3 rounded-xl border ${errors.cardNumber ? 'border-red-500' : 'border-gray-200'} bg-white text-sm focus:outline-none focus:border-primary focus:ring-3 focus:ring-primary/10`}
                                     />
+                                    {errors.cardNumber && <p className="text-red-500 text-xs mt-1">{errors.cardNumber}</p>}
                                 </div>
                                 <div className="grid grid-cols-2 gap-4">
                                     <div>
                                         <label className="text-sm font-medium text-gray-700 mb-1.5 block">Expiry</label>
                                         <input
                                             type="text"
+                                            value={expiry}
+                                            onChange={(e) => setExpiry(e.target.value)}
                                             placeholder="MM / YY"
-                                            className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white text-sm focus:outline-none focus:border-primary focus:ring-3 focus:ring-primary/10"
+                                            className={`w-full px-4 py-3 rounded-xl border ${errors.expiry ? 'border-red-500' : 'border-gray-200'} bg-white text-sm focus:outline-none focus:border-primary focus:ring-3 focus:ring-primary/10`}
                                         />
+                                        {errors.expiry && <p className="text-red-500 text-xs mt-1">{errors.expiry}</p>}
                                     </div>
                                     <div>
                                         <label className="text-sm font-medium text-gray-700 mb-1.5 block">CVC</label>
                                         <input
                                             type="text"
+                                            value={cvc}
+                                            onChange={(e) => setCvc(e.target.value)}
                                             placeholder="123"
-                                            className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white text-sm focus:outline-none focus:border-primary focus:ring-3 focus:ring-primary/10"
+                                            className={`w-full px-4 py-3 rounded-xl border ${errors.cvc ? 'border-red-500' : 'border-gray-200'} bg-white text-sm focus:outline-none focus:border-primary focus:ring-3 focus:ring-primary/10`}
                                         />
+                                        {errors.cvc && <p className="text-red-500 text-xs mt-1">{errors.cvc}</p>}
                                     </div>
                                 </div>
                                 <div>
                                     <label className="text-sm font-medium text-gray-700 mb-1.5 block">Name on Card</label>
                                     <input
                                         type="text"
+                                        value={cardName}
+                                        onChange={(e) => setCardName(e.target.value)}
                                         placeholder="John Doe"
-                                        className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white text-sm focus:outline-none focus:border-primary focus:ring-3 focus:ring-primary/10"
+                                        className={`w-full px-4 py-3 rounded-xl border ${errors.cardName ? 'border-red-500' : 'border-gray-200'} bg-white text-sm focus:outline-none focus:border-primary focus:ring-3 focus:ring-primary/10`}
                                     />
+                                    {errors.cardName && <p className="text-red-500 text-xs mt-1">{errors.cardName}</p>}
                                 </div>
                                 <div>
                                     <label className="text-sm font-medium text-gray-700 mb-1.5 block">Email</label>
                                     <input
                                         type="email"
+                                        value={email}
+                                        onChange={(e) => setEmail(e.target.value)}
                                         placeholder="john@example.com"
-                                        className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white text-sm focus:outline-none focus:border-primary focus:ring-3 focus:ring-primary/10"
+                                        className={`w-full px-4 py-3 rounded-xl border ${errors.email ? 'border-red-500' : 'border-gray-200'} bg-white text-sm focus:outline-none focus:border-primary focus:ring-3 focus:ring-primary/10`}
                                     />
+                                    {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email}</p>}
                                 </div>
                             </div>
                         </div>
@@ -292,8 +402,17 @@ export default function SponsorPage() {
                             </div>
 
                             {/* Submit */}
-                            <button className="btn btn-accent w-full btn-lg text-base mb-3 border-none">
-                                Complete Sponsorship →
+                            {errors.submit && (
+                                <div className="mb-3 p-3 bg-red-50 border border-red-200 rounded-xl text-sm text-red-600">
+                                    {errors.submit}
+                                </div>
+                            )}
+                            <button
+                                onClick={handleSubmit}
+                                disabled={isSubmitting}
+                                className="btn btn-accent w-full btn-lg text-base mb-3 border-none disabled:opacity-50 disabled:cursor-not-allowed"
+                            >
+                                {isSubmitting ? "Processing..." : "Complete Sponsorship →"}
                             </button>
 
                             <div className="flex items-center justify-center gap-2 text-xs text-gray-400">

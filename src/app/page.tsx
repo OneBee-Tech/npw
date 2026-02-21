@@ -29,11 +29,6 @@ export default function HomePage() {
           <h1 className="text-5xl md:text-7xl font-extrabold leading-[1.05] mb-6 animate-fade-in-up delay-100 animate-fill-both text-shadow-hero">
             One Dollar. One Child.
             <br />
-            {/*
-              FIX 1: text-gradient animates primary→purple→accent, which rendered
-              noticeably purple in the screenshot. Swapped to solid text-accent
-              (amber #F59E0B) which matches the btn-accent color and feels warm/on-brand.
-            */}
             <span className="text-accent">One Future.</span>
           </h1>
 
@@ -76,13 +71,6 @@ export default function HomePage() {
 
         <div className="container-main relative">
           <div className="grid md:grid-cols-2 gap-16 items-center">
-            {/*
-              FIX 2: The floating badge used absolute -bottom-4 inside a div that
-              itself was inside img-cinematic containers with overflow-hidden — so the
-              badge was clipped. Solution: give the parent pb-8 so the badge has
-              physical space below, and move z-10 + whitespace-nowrap onto it so
-              it never wraps or disappears behind siblings.
-            */}
             <div className="flex gap-4 relative pb-8">
               <div className="img-cinematic w-1/2">
                 <img
@@ -142,55 +130,87 @@ export default function HomePage() {
       </section>
 
       {/* ── Founder Quote ─────────────────────────────── */}
-      <section className="py-20 bg-warm-neutral relative overflow-hidden">
-        <div className="absolute top-10 -left-6 w-24 h-24 bg-amber-100/50 rounded-full blur-2xl" />
-        <div className="absolute bottom-10 -right-6 w-32 h-32 bg-primary/5 rounded-full blur-2xl" />
+      <section className="py-24 bg-gradient-to-b from-slate-50 via-white to-slate-50 relative overflow-hidden">
+        {/* Decorative elements */}
+        <div className="absolute top-20 left-10 w-72 h-72 bg-primary/[0.03] rounded-full blur-3xl" />
+        <div className="absolute bottom-20 right-10 w-96 h-96 bg-amber-500/[0.04] rounded-full blur-3xl" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-radial from-primary/[0.02] to-transparent rounded-full" />
 
-        <div className="container-main max-w-3xl mx-auto text-center relative">
-          <div className="card p-10 md:p-14 accent-stripe">
-            <div className="w-16 h-16 rounded-full bg-gradient-to-br from-amber-100 to-amber-200 mx-auto mb-5 flex items-center justify-center shadow-sm">
-              <AcademicCapIcon className="w-7 h-7 text-amber-600" />
+        <div className="container-main max-w-4xl mx-auto text-center relative">
+          <div className="bg-white rounded-3xl p-10 md:p-16 shadow-xl border border-gray-100/80 relative">
+            {/* Top accent bar */}
+            <div className="absolute top-0 left-8 right-8 h-1 bg-gradient-to-r from-primary via-purple-500 to-amber-500 rounded-b-full" />
+            
+            {/* Quote icon */}
+            <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-500 mx-auto mb-8 flex items-center justify-center shadow-lg shadow-amber-500/25 rotate-3 hover:rotate-0 transition-transform duration-300">
+              <AcademicCapIcon className="w-10 h-10 text-white" />
             </div>
-            <blockquote className="text-lg md:text-xl text-gray-700 italic leading-relaxed mb-5 font-medium">
-              &ldquo;It takes a village to raise a child. I used to sponsor individual children, but I
+
+            {/* Large decorative quote mark */}
+            <div className="absolute top-24 left-8 md:left-16 text-8xl font-serif text-primary/10 leading-none select-none">
+              &ldquo;
+            </div>
+
+            <blockquote className="text-xl md:text-2xl text-gray-700 leading-relaxed mb-8 font-medium relative z-10 max-w-3xl mx-auto">
+              <span className="text-gray-900">It takes a village to raise a child.</span> I used to sponsor individual children, but I
               realized that to truly help, I needed to help her school, her neighbors, and her village.
-              When we pool our resources, we don&apos;t just change a life — we build a foundation for everyone.&rdquo;
+              When we pool our resources, we don&apos;t just change a life — <span className="text-primary font-semibold">we build a foundation for everyone.</span>
             </blockquote>
-            <div>
-              <p className="font-bold text-gray-900">Sarah Jenkins</p>
-              <p className="text-sm text-primary font-medium">Founder</p>
+
+            <div className="flex items-center justify-center gap-4">
+              <div className="w-14 h-14 rounded-full bg-gradient-to-br from-primary to-primary-dark flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-primary/25">
+                SJ
+              </div>
+              <div className="text-left">
+                <p className="font-bold text-gray-900 text-lg">Sarah Jenkins</p>
+                <p className="text-sm text-primary font-semibold">Founder & CEO</p>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       {/* ── Journey of Impact ────────────────────────── */}
-      {/*
-        FIX 3: section-padding adds 96px top AND bottom (192px total). Combined with
-        the next section's section-padding top, this created a ~200px white gap in
-        the screenshot. Reduced to py-16 (64px each side) to tighten the rhythm.
-      */}
-      <section className="py-16 bg-white">
-        <div className="container-main">
-          <SectionHeader
-            title="Your Journey of Impact"
-            subtitle="From your donation to a thriving community — here is how we multiply your generosity."
-          />
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8">
+      <section className="py-20 bg-gradient-to-b from-white via-slate-50/50 to-white relative overflow-hidden">
+        {/* Subtle background pattern */}
+        <div className="absolute inset-0 opacity-40" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, rgb(226 232 240) 1px, transparent 0)', backgroundSize: '40px 40px' }} />
+        
+        <div className="container-main relative">
+          {/* Custom header without weird underline */}
+          <div className="text-center max-w-2xl mx-auto mb-16">
+            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider mb-5">
+              <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+              How It Works
+            </span>
+            <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 mb-4">
+              Your Journey of Impact
+            </h2>
+            <p className="text-gray-500 text-[15px] leading-relaxed">
+              From your donation to a thriving community — here is how we multiply your generosity.
+            </p>
+          </div>
+
+          {/* Journey steps with unique colors */}
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 lg:gap-4">
             {[
-              { icon: <HeartIcon className="w-6 h-6" />, step: "1. You Give", desc: "Make a monthly contribution starting at just $1/day" },
-              { icon: <SearchIcon className="w-6 h-6" />, step: "2. We Identify", desc: "Find communities with high potential and scarce resources" },
-              { icon: <WrenchIcon className="w-6 h-6" />, step: "3. Build & Repair", desc: "Fund classrooms, infrastructure, and environmental fixes" },
-              { icon: <BoxIcon className="w-6 h-6" />, step: "4. Resources", desc: "Books, teacher training, and essential provisions arrive" },
-              { icon: <UsersIcon className="w-6 h-6" />, step: "5. All Welcome", desc: "The community gains access to quality education" },
-              { icon: <ChartUpIcon className="w-6 h-6" />, step: "6. Growth", desc: "Children grow into the next generation of leaders" },
+              { icon: <HeartIcon className="w-6 h-6" />, step: "1. You Give", desc: "Make a monthly contribution starting at just $1/day", color: "from-rose-500 to-pink-500", bg: "bg-rose-50", text: "text-rose-600" },
+              { icon: <SearchIcon className="w-6 h-6" />, step: "2. We Identify", desc: "Find communities with high potential and scarce resources", color: "from-blue-500 to-indigo-500", bg: "bg-blue-50", text: "text-blue-600" },
+              { icon: <WrenchIcon className="w-6 h-6" />, step: "3. Build & Repair", desc: "Fund classrooms, infrastructure, and environmental fixes", color: "from-amber-500 to-orange-500", bg: "bg-amber-50", text: "text-amber-600" },
+              { icon: <BoxIcon className="w-6 h-6" />, step: "4. Resources", desc: "Books, teacher training, and essential provisions arrive", color: "from-emerald-500 to-teal-500", bg: "bg-emerald-50", text: "text-emerald-600" },
+              { icon: <UsersIcon className="w-6 h-6" />, step: "5. All Welcome", desc: "The community gains access to quality education", color: "from-purple-500 to-violet-500", bg: "bg-purple-50", text: "text-purple-600" },
+              { icon: <ChartUpIcon className="w-6 h-6" />, step: "6. Growth", desc: "Children grow into the next generation of leaders", color: "from-cyan-500 to-blue-500", bg: "bg-cyan-50", text: "text-cyan-600" },
             ].map((item, i) => (
-              <div key={i} className="text-center group">
-                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-gray-50 to-gray-100 border border-gray-200/60 mx-auto flex items-center justify-center text-gray-600 mb-4 group-hover:scale-110 group-hover:shadow-md group-hover:text-primary transition-all duration-300">
+              <div key={i} className="text-center group relative">
+                {/* Connector line (hidden on last item and on mobile) */}
+                {i < 5 && (
+                  <div className="hidden lg:block absolute top-8 left-[60%] w-[80%] h-[2px] bg-gradient-to-r from-gray-200 to-gray-100" />
+                )}
+                
+                <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${item.color} mx-auto flex items-center justify-center text-white mb-4 shadow-lg group-hover:scale-110 group-hover:shadow-xl transition-all duration-300 relative z-10`}>
                   {item.icon}
                 </div>
-                <h4 className="font-bold text-sm text-gray-900 mb-1">{item.step}</h4>
-                <p className="text-xs text-gray-500 leading-relaxed">{item.desc}</p>
+                <h4 className="font-bold text-sm text-gray-900 mb-1.5">{item.step}</h4>
+                <p className="text-xs text-gray-500 leading-relaxed px-1">{item.desc}</p>
               </div>
             ))}
           </div>
@@ -249,12 +269,6 @@ export default function HomePage() {
             Your funds are pooled to tackle the most urgent needs across our partner communities.
           </p>
 
-          {/*
-            FIX 4: scale-[1.04] on the highlighted card was visually clipped — the
-            scaled card's top/bottom edges were cut off by the grid's default bounds.
-            Added py-6 to give the grid vertical breathing room for the scaled card,
-            and flex flex-col on each card so the CTA button always anchors to the bottom.
-          */}
           <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto py-6">
             {siteConfig.donationTiers.map((tier) => (
               <div

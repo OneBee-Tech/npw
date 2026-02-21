@@ -90,23 +90,58 @@ export const impactReportService = {
     getLatest: () => apiRequest("/impact-reports/latest"),
 };
 
-/* ── Stripe (mock) ─────────────────────────── */
+/* ── Stripe ────────────────────────────────── */
 export const stripeService = {
     /**
-     * PAYMENT INTEGRATION POINT:
-     * Replace this mock with real Stripe checkout session creation.
-     * See: https://stripe.com/docs/payments/checkout
+     * Create a Stripe checkout session.
+     * Connects to real Stripe backend via /api/stripe/create-checkout-session
      */
     createCheckoutSession: async (data: {
         amount: number;
-        frequency: string;
+        currency: string;
         email: string;
+        frequency: string;
+        tier: string;
+        paymentMethod: string;
     }) => {
-        // Mock: simulate a checkout session
-        console.log("[Stripe Mock] Creating checkout session:", data);
+        const response = await apiRequest<{
+            success: boolean;
+            data?: {
+                id: string;
+                url: string;
+                amount_total: number;
+            };
+            error?: string;
+        }>("/stripe/create-checkout-session", {
+            method: "POST",
+            body: JSON.stringify(data),
+        });
+
+        if (!response.success || !response.data) {
+            throw new Error(response.error || "Failed to create checkout session");
+        }
+
         return {
-            sessionId: `cs_mock_${Date.now()}`,
-            url: "/thank-you",
+            sessionId: response.data.id,
+            url: response.data.url,
+            amount_total: response.data.amount_total,
         };
+    },
+
+    /**
+     * Retrieve a checkout session by ID (for verification on thank-you page)
+     */
+    getCheckoutSession: async (sessionId: string) => {
+        return apiRequest<{
+            success: boolean;
+            data?: {
+                id: string;
+                amount_total: number;
+                currency: string;
+                customer_email: string;
+                metadata: Record<string, string>;
+            };
+            error?: string;
+        }>(`/stripe/session/${sessionId}`);
     },
 };

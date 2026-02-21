@@ -1,25 +1,106 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import {
     AcademicCapIcon, HeartIcon, SparklesIcon, EnvelopeIcon,
     GlobeIcon, PlayIcon, BarChartIcon, EnvelopeOpenIcon,
     FacebookIcon, TwitterXIcon, InstagramIcon
 } from "@/components/ui/icons";
+import { stripeService } from "@/services/api";
 
 /**
  * Donation Confirmation / Thank You Page.
  * Shown after successful donation with confirmation details,
  * next steps, and social share buttons.
- * Route: /thank-you
+ * Route: /thank-you?session_id=XXX
  */
 export default function ThankYouPage() {
-    // Mock donation data — replace with actual data from payment flow
-    const donation = {
-        confirmationNumber: "DON-88291",
-        amount: 30,
-        frequency: "month",
-        campaign: "Supporting Education",
-        region: "Southeast Asia",
-    };
+    const searchParams = useSearchParams();
+    const sessionId = searchParams.get("session_id");
+
+    const [donation, setDonation] = useState<{
+        confirmationNumber: string;
+        amount: number;
+        frequency: string;
+        campaign: string;
+        region: string;
+        email: string;
+    } | null>(null);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState<string | null>(null);
+
+    useEffect(() => {
+        if (!sessionId) {
+            // If no session ID, show default message
+            setDonation({
+                confirmationNumber: "PENDING",
+                amount: 0,
+                frequency: "month",
+                campaign: "Supporting Education",
+                region: "Southeast Asia",
+                email: "",
+            });
+            setLoading(false);
+            return;
+        }
+
+        // Fetch real session data
+        const fetchSessionData = async () => {
+            try {
+                const response = await stripeService.getCheckoutSession(sessionId);
+
+                if (!response.success || !response.data) {
+                    throw new Error(response.error || "Failed to retrieve payment details");
+                }
+
+                const sessionData = response.data;
+                setDonation({
+                    confirmationNumber: sessionData.id.slice(-8).toUpperCase(),
+                    amount: sessionData.amount_total / 100, // Convert from cents
+                    frequency: sessionData.metadata.frequency || "month",
+                    campaign: `${sessionData.metadata.tier || "Standard"} Sponsorship`,
+                    region: "Southeast Asia",
+                    email: sessionData.customer_email || "",
+                });
+            } catch (err) {
+                console.error("Error fetching session:", err);
+                setError("Unable to load payment details. Please check your email for confirmation.");
+                // Show default data
+                setDonation({
+                    confirmationNumber: "PENDING",
+                    amount: 0,
+                    frequency: "month",
+                    campaign: "Supporting Education",
+                    region: "Southeast Asia",
+                    email: "",
+                });
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchSessionData();
+    }, [sessionId]);
+
+    if (loading) {
+        return (
+            <div className="min-h-screen bg-white flex items-center justify-center">
+                <div className="text-center">
+                    <div className="w-16 h-16 mx-auto mb-4 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
+                    <p className="text-gray-500">Loading your confirmation...</p>
+                </div>
+            </div>
+        );
+    }
+
+    if (!donation) {
+        return null;
+    }
+
+    const shareUrl = typeof window !== "undefined" ? window.location.origin : "";
+    const shareText = `I just donated to help children in need through OneDollar OneChild! Join me in making a difference. 💙`;
 
     return (
         <div className="min-h-screen bg-white">
@@ -28,17 +109,23 @@ export default function ThankYouPage() {
                 <div className="container-main flex items-center justify-between h-16">
                     <Link href="/" className="flex items-center gap-2 font-bold text-gray-900 no-underline">
                         <AcademicCapIcon className="w-5 h-5 text-primary" />
-                        One Dollar. One Child.
+                        OneDollar. OneCommunity.
                     </Link>
                     <div className="flex gap-6 text-sm">
                         <Link href="/impact-report" className="text-gray-600 hover:text-primary no-underline">Our Impact</Link>
                         <Link href="/our-story" className="text-gray-600 hover:text-primary no-underline">Blog</Link>
-                        <Link href="#" className="text-primary font-medium no-underline">My Account</Link>
                     </div>
                 </div>
             </header>
 
             <main className="container-main py-16 max-w-4xl text-center">
+                {/* Error Message */}
+                {error && (
+                    <div className="mb-6 p-4 bg-amber-50 border border-amber-200 rounded-xl text-sm text-amber-800">
+                        {error}
+                    </div>
+                )}
+
                 {/* Sparkle stars */}
                 <div className="relative mb-8">
                     <div className="sparkle-star" style={{ top: "20px", left: "15%", animationDelay: "0s" }} />
@@ -158,17 +245,32 @@ export default function ThankYouPage() {
                         Share the joy. You never know who you might inspire to join the movement.
                     </p>
                     <div className="flex gap-3 justify-center">
-                        <a href="#" className="btn text-sm px-6 bg-[#1877F2] text-white hover:opacity-90 no-underline flex items-center gap-2">
+                        <a
+                            href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn text-sm px-6 bg-[#1877F2] text-white hover:opacity-90 no-underline flex items-center gap-2"
+                        >
                             <FacebookIcon className="w-4 h-4" />
                             Share
                         </a>
-                        <a href="#" className="btn text-sm px-6 bg-[#1DA1F2] text-white hover:opacity-90 no-underline flex items-center gap-2">
+                        <a
+                            href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn text-sm px-6 bg-[#1DA1F2] text-white hover:opacity-90 no-underline flex items-center gap-2"
+                        >
                             <TwitterXIcon className="w-4 h-4" />
                             Tweet
                         </a>
-                        <a href="#" className="btn text-sm px-6 bg-gradient-to-r from-[#E1306C] to-[#C13584] text-white hover:opacity-90 no-underline flex items-center gap-2">
+                        <a
+                            href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn text-sm px-6 bg-gradient-to-r from-[#E1306C] to-[#C13584] text-white hover:opacity-90 no-underline flex items-center gap-2"
+                        >
                             <InstagramIcon className="w-4 h-4" />
-                            Post
+                            Share
                         </a>
                     </div>
                 </div>
